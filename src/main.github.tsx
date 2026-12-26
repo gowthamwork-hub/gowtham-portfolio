@@ -1,7 +1,7 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import { Portfolio } from "./routes/index";
 import "./styles.css";
+import Portfolio from "./routes";
 
 const root = document.getElementById("root");
 
