@@ -565,7 +565,7 @@ const navLinks = [
   { label: "Contact", href: "#contact" },
 ];
 
-function Portfolio() {
+export function Portfolio() {
   return (
     <div className="portfolio relative min-h-screen overflow-hidden bg-background font-body text-foreground antialiased">
       {/* Nav */}
