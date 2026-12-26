@@ -1,0 +1,327 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* The host inserts this badge outside the React tree. */
+html body #lovable-badge {
+  display: none !important;
+}
+
+/*
+ * Design system — "Kinetic Glass"
+ * Dark ink canvas, cyan accent, lime + magenta/indigo glows.
+ * Space Grotesk for display type, Inter for body.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-lime: var(--lime);
+  --color-glow-magenta: var(--glow-magenta);
+  --color-glow-indigo: var(--glow-indigo);
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+:root {
+  --radius: 1rem;
+  --ink: oklch(0.155 0.024 265);
+  --surface: oklch(0.21 0.03 258);
+  --lime: oklch(0.88 0.19 128);
+  --glow-magenta: oklch(0.72 0.19 330);
+  --glow-indigo: oklch(0.55 0.17 275);
+  --background: var(--ink);
+  --foreground: oklch(0.97 0.005 250);
+  --card: var(--surface);
+  --card-foreground: oklch(0.97 0.005 250);
+  --popover: var(--surface);
+  --popover-foreground: oklch(0.97 0.005 250);
+  --primary: oklch(0.8 0.13 202);
+  --primary-foreground: var(--ink);
+  --secondary: oklch(0.25 0.03 258);
+  --secondary-foreground: oklch(0.97 0.005 250);
+  --muted: oklch(0.25 0.03 258);
+  --muted-foreground: oklch(0.72 0.02 250);
+  --accent: oklch(0.8 0.13 202);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.8 0.13 202);
+  --chart-1: var(--accent);
+  --chart-2: var(--lime);
+  --chart-3: var(--glow-indigo);
+  --chart-4: var(--glow-magenta);
+  --chart-5: oklch(0.8 0.1 200);
+  --sidebar: var(--surface);
+  --sidebar-foreground: oklch(0.97 0.005 250);
+  --sidebar-primary: var(--accent);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: oklch(0.25 0.03 258);
+  --sidebar-accent-foreground: oklch(0.97 0.005 250);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: var(--accent);
+}
+
+.dark {
+  --ink: oklch(0.155 0.024 265);
+  --surface: oklch(0.21 0.03 258);
+  --lime: oklch(0.88 0.19 128);
+  --glow-magenta: oklch(0.72 0.19 330);
+  --glow-indigo: oklch(0.55 0.17 275);
+  --background: var(--ink);
+  --foreground: oklch(0.97 0.005 250);
+  --card: var(--surface);
+  --card-foreground: oklch(0.97 0.005 250);
+  --popover: var(--surface);
+  --popover-foreground: oklch(0.97 0.005 250);
+  --primary: oklch(0.8 0.13 202);
+  --primary-foreground: var(--ink);
+  --secondary: oklch(0.25 0.03 258);
+  --secondary-foreground: oklch(0.97 0.005 250);
+  --muted: oklch(0.25 0.03 258);
+  --muted-foreground: oklch(0.72 0.02 250);
+  --accent: oklch(0.8 0.13 202);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.8 0.13 202);
+  --chart-1: var(--accent);
+  --chart-2: var(--lime);
+  --chart-3: var(--glow-indigo);
+  --chart-4: var(--glow-magenta);
+  --chart-5: oklch(0.8 0.1 200);
+  --sidebar: var(--surface);
+  --sidebar-foreground: oklch(0.97 0.005 250);
+  --sidebar-primary: var(--accent);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: oklch(0.25 0.03 258);
+  --sidebar-accent-foreground: oklch(0.97 0.005 250);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: var(--accent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+/* Ambient motion — the "kinetic" layer of the design system */
+@keyframes float-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-22px, 18px, 0);
+  }
+}
+
+@keyframes float-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(20px, -16px, 0);
+  }
+}
+
+@keyframes float-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(14px, 20px, 0);
+  }
+}
+
+@keyframes skill-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+.anim-float-a {
+  animation: float-a 9s ease-in-out infinite;
+}
+
+.anim-float-b {
+  animation: float-b 11s ease-in-out infinite;
+}
+
+.anim-float-c {
+  animation: float-c 13s ease-in-out infinite;
+}
+
+.anim-skill-shimmer {
+  animation: skill-shimmer 2.4s ease-in-out infinite;
+}
+
+.glass-panel {
+  background-color: color-mix(in oklab, var(--color-foreground) 5%, transparent);
+  backdrop-filter: blur(12px) saturate(1.1);
+}
+
+.tilt {
+  transform: skewX(-12deg);
+}
+.phone-stage {
+  position: relative;
+  width: min(100%, 510px);
+  aspect-ratio: 1.12;
+  margin: 0 auto 24px;
+}
+.phone-stage::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  background: radial-gradient(ellipse, #13cecc32, #5659f51a 43%, transparent 68%);
+  z-index: -1;
+}
+.phone-stage img,
+.preview-trigger {
+  position: absolute;
+  width: 38%;
+  height: 94%;
+  left: 31%;
+  top: 3%;
+  border-radius: 15% / 7%;
+}
+.phone-stage img {
+  object-fit: cover;
+  border: 5px solid #151a25;
+  box-shadow:
+    0 0 0 1px #8794ac,
+    0 20px 40px #0008;
+  transition:
+    transform 0.45s,
+    filter 0.4s;
+}
+.phone-stage img[data-offset="0"] {
+  z-index: 2;
+}
+.phone-stage img[data-offset="1"] {
+  transform: translate(63%, 2%) rotate(11deg) scale(0.81);
+  filter: brightness(0.67);
+}
+.phone-stage img[data-offset="2"] {
+  transform: translate(-63%, 2%) rotate(-11deg) scale(0.81);
+  filter: brightness(0.67);
+}
+.preview-trigger {
+  z-index: 3;
+  cursor: zoom-in;
+}
+.preview-trigger svg {
+  position: absolute;
+  bottom: 8%;
+  right: -12px;
+  box-sizing: content-box;
+  padding: 10px;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--accent);
+}
+.preview-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff38;
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+.preview-arrow:hover {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.portfolio {
+  background-image: radial-gradient(ellipse 80% 720px at 85% 0%, #13465555, transparent);
+}
+.portfolio section[id] {
+  border-top: 1px solid #ffffff18;
+}
+.portfolio article {
+  background: linear-gradient(130deg, #ffffff0d, #ffffff04);
+}
+.portfolio :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio article:hover {
+    transform: translateY(-4px);
+  }
+  @supports (animation-timeline: view()) {
+    .portfolio section[id] > * {
+      animation: enter-section linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 12%;
+    }
+  }
+}
+@keyframes enter-section {
+  from {
+    opacity: 0.45;
+    translate: 0 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .portfolio *,
+  .portfolio *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
