@@ -73,6 +73,10 @@ import adminAssigned from "@/assets/projects/Assigned.png";
 import adminServices from "@/assets/projects/Services.png";
 import adminTechnicians from "@/assets/projects/Technicicans.png";
 
+const homeUrl = import.meta.env.VITE_SITE_URL
+  ? new URL("/", import.meta.env.VITE_SITE_URL).href
+  : "/";
+
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
@@ -90,7 +94,7 @@ export const Route = createFileRoute("/")({
           "Building Android and iOS apps with React Native and TypeScript. Explore Gowtham A's projects, professional experience and resume.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://gowtham-work.lovable.app/" },
+      { property: "og:url", content: homeUrl },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Gowtham A | Senior React Native Developer Portfolio" },
       {
@@ -99,21 +103,21 @@ export const Route = createFileRoute("/")({
           "Senior React Native Developer. Android and iOS projects, skills, experience and resume.",
       },
     ],
-    links: [{ rel: "canonical", href: "https://gowtham-work.lovable.app/" }],
+    links: [{ rel: "canonical", href: homeUrl }],
     scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "ProfilePage",
-          "@id": "https://gowtham-work.lovable.app/#profile",
-          url: "https://gowtham-work.lovable.app/",
+          "@id": homeUrl + "#profile",
+          url: homeUrl,
           name: "Gowtham A — Senior React Native Developer",
           mainEntity: {
             "@type": "Person",
-            "@id": "https://gowtham-work.lovable.app/#gowtham",
+            "@id": homeUrl + "#gowtham",
             name: "Gowtham A",
-            url: "https://gowtham-work.lovable.app/",
+            url: homeUrl,
             jobTitle: "Senior React Native Developer",
             description:
               "React Native developer building cross-platform Android and iOS applications.",

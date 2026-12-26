@@ -2,20 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { getRouterInstance } from "@tanstack/react-start";
 import { sitemapStaticPaths, sitemapXML, type SitemapEntry } from "@/lib/sitemap";
 
-
-const BASE_URL = "https://gowtham-work.lovable.app";
-
 export const Route = createFileRoute("/sitemap.xml")({
   staticData: { sitemap: false },
   server: {
     handlers: {
-      GET: async () => {
-        if (!BASE_URL) {
-          return new Response("Sitemap domain not configured", {
-            status: 503,
-            headers: { "Cache-Control": "no-store" },
-          });
-        }
+      GET: async ({ request }) => {
+        const baseUrl = new URL(import.meta.env.VITE_SITE_URL || request.url).origin;
         const router = await getRouterInstance();
         const entries: SitemapEntry[] = sitemapStaticPaths(router).map((path) => ({ path }));
         // Add queries for dynamic pages selected for SEO, using sitemapPathForLocation.
@@ -25,7 +17,7 @@ export const Route = createFileRoute("/sitemap.xml")({
             { status: 404, headers: { "Cache-Control": "no-store" } },
           );
         }
-        return new Response(sitemapXML(BASE_URL, entries), {
+        return new Response(sitemapXML(baseUrl, entries), {
           headers: { "Content-Type": "application/xml", "Cache-Control": "public, max-age=3600" },
         });
       },

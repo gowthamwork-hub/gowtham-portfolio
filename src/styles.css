@@ -4,11 +4,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* The host inserts this badge outside the React tree. */
-html body #lovable-badge {
-  display: none !important;
-}
-
 /*
  * Design system — "Kinetic Glass"
  * Dark ink canvas, cyan accent, lime + magenta/indigo glows.

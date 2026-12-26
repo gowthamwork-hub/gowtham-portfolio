@@ -1,6 +1,6 @@
 # Gowtham's Portfolio
 
-Personal portfolio for Gowtham A — Senior React Native developer. Built with TanStack Start (React 19 + Vite 7), Tailwind CSS v4, and an AI-powered "Ask me" chat that answers questions about Gowtham's projects and experience.
+Personal portfolio for Gowtham A — Senior React Native developer. Built with TanStack Start (React 19 + Vite 8), Tailwind CSS v4, and an AI-powered "Ask me" chat that answers questions about Gowtham's projects and experience.
 
 ## Project structure
 
@@ -43,19 +43,9 @@ The app runs at http://localhost:8080.
 
 ## Environment variables
 
-| Variable | Where | Required | Purpose |
-|----------|-------|----------|---------|
-| `LOVABLE_API_KEY` | Server only | Yes for AI chat | Lovable AI Gateway key, read inside the chat server route (`src/routes/api/chat.ts`). Never expose it to the browser. |
+Set OPENAI_API_KEY on the server to enable chat. OPENAI_MODEL defaults to gpt-4.1-mini. Keep secrets out of client variables. For local development use an ignored .env file.
 
-Create a `.env` file in the project root for local development:
-
-```sh
-LOVABLE_API_KEY=your-api-key-here
-```
-
-The site's static content (projects, experience, résumé download, sitemap) works without any environment variable — only the AI chat requires `LOVABLE_API_KEY`.
-
-When hosted on Lovable, the key is injected automatically at runtime; nothing to configure.
+Set VITE_SITE_URL to your public origin before building for absolute canonical links and sitemap URLs.
 
 ## Scripts
 
@@ -70,53 +60,7 @@ npm run format     # Prettier
 
 ## Deployment
 
-### Option 1 — Lovable (recommended)
-
-1. Open the project in the Lovable editor.
-2. Click **Publish**. The AI key is injected automatically — no manual env setup.
-
-To connect a custom domain: **Project settings → Domains** in the Lovable editor.
-
-### Option 2 — Self-host
-
-The template targets a Cloudflare Workers-style edge runtime (Nitro). Build and deploy with any Nitro-compatible target:
-
-```sh
-npm install
-npm run build
-# Follow your hosting provider's Nitro/Cloudflare Workers deploy steps
-```
-
-Notes for self-hosting:
-
-- Set `LOVABLE_API_KEY` as a server-side secret in your hosting dashboard (never in the browser bundle).
-- The AI chat route is `POST /api/chat` and consumes `@ai-sdk/openai` through the Lovable AI Gateway (`ai.gateway.lovable.dev/v1`).
-- Résumé download expects `public/Gowtham_Resume.pdf` to be present.
-
-## Deployment checklist
-
-Run through these before considering a deployment done:
-
-### 1. Environment variables
-
-- [ ] `LOVABLE_API_KEY` is set as a **server-side** secret (hosting dashboard or Lovable automatic injection) — never committed, never in the browser bundle.
-- [ ] `.env` exists locally but is excluded from version control (check `.gitignore`).
-- [ ] The AI chat answers a test question; if it errors, the key is missing or wrong.
-
-### 2. Build output
-
-- [ ] `npm run build` completes with no errors.
-- [ ] `npm run test` and `npm run lint` pass.
-- [ ] `dist/` (or the host's expected output folder) contains the built assets and `public/Gowtham_Resume.pdf` is included.
-- [ ] `npm run preview` serves the production build locally and all sections render.
-
-### 3. Live site
-
-- [ ] The published URL loads the portfolio (check after publish — publishing is requested on click and typically goes live within about a minute).
-- [ ] Résumé download delivers `Gowtham_Resume.pdf`.
-- [ ] The "Ask me" chat responds correctly on the live URL.
-- [ ] `/sitemap.xml` and `/robots.txt` are reachable.
-- [ ] A deep link (e.g. `/sitemap.xml` route or a bookmarked section) loads without a 404 on refresh.
+Run npm ci, npm test and npm run build. Deploy the Nitro Cloudflare module and public assets together. Verify the home page, résumé, /sitemap.xml and /api/chat after deployment.
 
 ## Editing content
 
