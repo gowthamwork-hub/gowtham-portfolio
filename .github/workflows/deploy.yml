@@ -38,6 +38,9 @@ jobs:
       - name: Build static portfolio
         run: npx vite build --config vite.github.config.ts
 
+      - name: Keep the previous resume URL working for cached pages and bookmarks
+        run: cp dist-github/Gowtham_Resume_A.pdf dist-github/Gowtham_Resume.pdf
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
