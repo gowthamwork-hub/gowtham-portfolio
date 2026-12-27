@@ -1,3 +1,4 @@
+import { resumeUrl } from "@/lib/resume";
 import { ScreenViewer } from "@/components/ScreenViewer";
 import { ProjectStudy } from "@/components/ProjectStudy";
 import ayurCategories from "@/assets/projects/ayuryogams/home.webp";
@@ -1365,7 +1366,7 @@ export function Portfolio() {
             </a>
             <div>
               <a
-                href={`${import.meta.env.BASE_URL}Gowtham_Resume.pdf`}
+                href={resumeUrl}
                 download
                 className="inline-flex rounded-xl border bg-foreground/5 px-4 sm:px-7 py-3.5 text-sm font-semibold text-foreground/80 transition hover:bg-foreground/10"
               >

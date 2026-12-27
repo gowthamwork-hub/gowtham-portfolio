@@ -20,7 +20,7 @@ src/
     ai/profile.server.ts  # Server-side profile facts used by the AI
     sitemap.ts          # Sitemap URL list
 public/
-  Gowtham_Resume.pdf    # Downloadable résumé
+  Gowtham_Resume_A.pdf    # Downloadable résumé
   robots.txt
 ```
 

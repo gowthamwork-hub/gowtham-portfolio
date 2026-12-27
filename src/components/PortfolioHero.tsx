@@ -1,3 +1,4 @@
+import { resumeUrl } from "@/lib/resume";
 import { useState } from "react";
 import { ArrowDownRight, ArrowLeft, ArrowRight, Download, Maximize2 } from "lucide-react";
 import { ScreenViewer } from "@/components/ScreenViewer";
@@ -92,7 +93,7 @@ export function PortfolioHero() {
             View work <ArrowDownRight size={18} />
           </a>
           <a
-            href="/Gowtham_Resume.pdf"
+            href={resumeUrl}
             download
             className="inline-flex items-center gap-3 rounded-xl border bg-white/5 px-4 py-4 transition hover:border-accent"
           >

@@ -12,5 +12,5 @@ if (!root) {
 createRoot(root).render(
   <React.StrictMode>
     <Portfolio />
-  </React.StrictMode>
+  </React.StrictMode>,
 );

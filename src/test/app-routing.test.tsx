@@ -8,7 +8,9 @@ import { routeTree } from "@/routeTree.gen";
 
 function renderAt(path: string) {
   // The test container already supplies the document; don't mount a second html shell.
-  Reflect.set(routeTree.options, "shellComponent", ({ children }: { children: ReactNode }) => <>{children}</>);
+  Reflect.set(routeTree.options, "shellComponent", ({ children }: { children: ReactNode }) => (
+    <>{children}</>
+  ));
   const queryClient = new QueryClient();
   const router = createRouter({
     routeTree,
