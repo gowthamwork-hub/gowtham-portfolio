@@ -6,7 +6,9 @@ const KEY = "ask-gowtham-chat-v1";
 // One shared conversation for the floating and inline chat, saved in the visitor's browser.
 export const sharedChat = new Chat<UIMessage>({
   id: "ask-gowtham",
-  transport: new DefaultChatTransport({ api: "/api/chat" }),
+  transport: new DefaultChatTransport({
+  api: "https://ask-gowtham-api.agowtham-work.workers.dev/api/chat",
+}),
 });
 
 let restored = false;
