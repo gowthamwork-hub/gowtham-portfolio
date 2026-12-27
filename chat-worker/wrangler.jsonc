@@ -5,11 +5,14 @@
   "compatibility_date": "2026-12-27",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
+  "preview_urls": false,
   "observability": {
     "enabled": true
   },
+  "ai": {
+    "binding": "AI"
+  },
   "vars": {
-    "OPENAI_MODEL": "gpt-4.1-mini",
     "ALLOWED_ORIGIN": "https://gowthamwork-hub.github.io"
   },
   "ratelimits": [

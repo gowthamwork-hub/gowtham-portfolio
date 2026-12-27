@@ -12,7 +12,8 @@
   "type": "commonjs",
   "dependencies": {
     "@ai-sdk/openai": "^4.0.145",
-    "ai": "^7.1.21"
+    "ai": "^7.1.21",
+    "workers-ai-provider": "^4.0.1"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261223.1",

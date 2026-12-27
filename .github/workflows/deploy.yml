@@ -18,6 +18,8 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -38,8 +40,19 @@ jobs:
       - name: Build static portfolio
         run: npx vite build --config vite.github.config.ts
 
-      - name: Keep the previous resume URL working for cached pages and bookmarks
-        run: cp dist-github/Gowtham_Resume_A.pdf dist-github/Gowtham_Resume.pdf
+      - name: Maintain backward-compatible resume URL
+        run: |
+          if [ -f dist-github/Gowtham_Resume_A.pdf ]; then
+            cp dist-github/Gowtham_Resume_A.pdf dist-github/Gowtham_Resume.pdf
+            echo "Resume compatibility URL created successfully."
+          else
+            echo "::warning::Resume PDF not found."
+          fi
+
+      - name: Verify build output
+        run: |
+          test -f dist-github/index.html
+          echo "Build output verified successfully."
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

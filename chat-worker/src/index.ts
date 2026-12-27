@@ -1,17 +1,19 @@
-import { createOpenAI } from "@ai-sdk/openai";
+
 import {
-  convertToModelMessages,
-  streamText,
+  createUIMessageStream,
+  createUIMessageStreamResponse,
   type UIMessage,
 } from "ai";
+
 import { PROFILE_PROMPT } from "./profile";
 
 interface Env {
-  OPENAI_API_KEY: string;
-  OPENAI_MODEL: string;
+  AI: Ai;
   ALLOWED_ORIGIN: string;
   CHAT_RATE_LIMITER: {
-    limit(options: { key: string }): Promise<{ success: boolean }>;
+    limit(options: { key: string }): Promise<{
+      success: boolean;
+    }>;
   };
 }
 
@@ -46,7 +48,7 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === "/" && request.method === "GET") {
-      return respond("Ask Gowtham API is running.");
+      return respond("Ask Gowtham Native Cloudflare AI v2");
     }
 
     if (url.pathname !== "/api/chat") {
@@ -57,12 +59,14 @@ export default {
       return respond("Method not allowed.", 405);
     }
 
-    if (!env.OPENAI_API_KEY || !env.CHAT_RATE_LIMITER) {
+    if (!env.AI || !env.CHAT_RATE_LIMITER) {
       return respond("AI is not configured.", 503);
     }
 
     try {
-      const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+      const ip =
+        request.headers.get("CF-Connecting-IP") || "unknown";
+
       const { success } = await env.CHAT_RATE_LIMITER.limit({
         key: ip,
       });
@@ -77,57 +81,124 @@ export default {
         return respond("Request too large.", 413);
       }
 
-      const body = JSON.parse(raw);
+      let body;
+
+      try {
+        body = JSON.parse(raw);
+      } catch {
+        return respond("Invalid JSON.", 400);
+      }
 
       if (
-        !Array.isArray(body.messages) ||
+        !Array.isArray(body?.messages) ||
         body.messages.length === 0
       ) {
         return respond("Invalid messages.", 400);
       }
 
-      const messages: UIMessage[] = body.messages.slice(-20);
+      const messages: UIMessage[] = body.messages.slice(-10);
 
       for (const message of messages) {
         if (
+          !message ||
           !["user", "assistant"].includes(message.role) ||
           !Array.isArray(message.parts) ||
           message.parts.some(
             (part) =>
-              part.type !== "text" ||
-              typeof part.text !== "string" ||
-              part.text.length > 2000
+              !part ||
+              !(
+                part.type === "step-start" ||
+                (
+                  part.type === "text" &&
+                  typeof part.text === "string" &&
+                  part.text.length <= 2000
+                )
+              )
           )
         ) {
           return respond("Invalid message content.", 400);
         }
       }
 
-      const provider = createOpenAI({
-        apiKey: env.OPENAI_API_KEY,
+      const conversation = messages.map((message) => ({
+        role: message.role as "user" | "assistant",
+        content: message.parts
+          .filter((part) => part.type === "text")
+          .map((part) => part.text)
+          .join(""),
+      }));
+
+      // Direct Cloudflare AI call.
+      // No third-party provider streaming.
+      const result = await env.AI.run(
+        "@cf/meta/llama-3.1-8b-instruct-fast",
+        {
+          messages: [
+            {
+              role: "system",
+              content: PROFILE_PROMPT,
+            },
+            ...conversation,
+          ],
+          stream: false,
+          max_tokens: 350,
+          temperature: 0.3,
+        }
+      );
+
+      const answer = (
+        result as { response?: string }
+      ).response;
+
+      if (typeof answer !== "string" || !answer.trim()) {
+        return respond("AI returned an empty response.", 502);
+      }
+
+      console.log("Native AI response received", {
+        length: answer.length,
       });
 
-      const result = streamText({
-        model: provider.responses(
-          env.OPENAI_MODEL || "gpt-4.1-mini"
-        ),
-        system: PROFILE_PROMPT,
-        messages: await convertToModelMessages(messages),
-        maxOutputTokens: 500,
-        abortSignal: request.signal,
-        providerOptions: {
-          openai: { store: false },
+      const stream = createUIMessageStream({
+        execute: ({ writer }) => {
+          const id = crypto.randomUUID();
+
+          writer.write({
+            type: "start",
+          });
+
+          writer.write({
+            type: "text-start",
+            id,
+          });
+
+          writer.write({
+            type: "text-delta",
+            id,
+            delta: answer,
+          });
+
+          writer.write({
+            type: "text-end",
+            id,
+          });
+
+          writer.write({
+            type: "finish",
+          });
         },
       });
 
-      return result.toUIMessageStreamResponse({
-        originalMessages: messages,
+      return createUIMessageStreamResponse({
+        stream,
         headers: corsHeaders,
-        onError: () =>
-          "The assistant is temporarily unavailable. Please try again.",
       });
-    } catch {
-      return respond("Unable to process the request.", 500);
+    } catch (error) {
+      console.error("Native AI request failed", error);
+
+      return respond(
+        "The assistant is temporarily unavailable.",
+        500
+      );
     }
   },
 };
